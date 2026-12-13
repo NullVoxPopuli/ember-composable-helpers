@@ -1,8 +1,7 @@
 import { helper } from '@ember/component/helper';
-import { isEmpty } from '@ember/utils';
 
 export function inc([step, val]: [number | undefined, number?]) {
-  if (isEmpty(val)) {
+  if (val == null || (val as unknown) === '') {
     val = step;
     step = undefined;
   }

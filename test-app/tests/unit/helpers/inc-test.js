@@ -19,4 +19,10 @@ module('Unit | Helper | inc', function() {
 
     assert.strictEqual(result, 3.5, 'should equal 3.5');
   });
+
+  test('it ignores an empty string, such as the value of an empty input', function(assert) {
+    let result = inc([2, '']);
+
+    assert.strictEqual(result, 3, 'should equal 3');
+  });
 });

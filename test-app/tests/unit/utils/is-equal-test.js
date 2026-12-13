@@ -62,6 +62,20 @@ module('Unit | Utility | is equal', function() {
       }).create({ 'value': 10 }),
       useDeepEqual: false,
       expected: true
+    },
+    {
+      label: 'equal dates',
+      firstValue: new Date(0),
+      secondValue: new Date(0),
+      useDeepEqual: false,
+      expected: true
+    },
+    {
+      label: 'different dates',
+      firstValue: new Date(0),
+      secondValue: new Date(1),
+      useDeepEqual: false,
+      expected: false
     }
   ];
 

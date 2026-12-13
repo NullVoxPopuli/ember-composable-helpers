@@ -1,12 +1,11 @@
 import { helper } from '@ember/component/helper';
 import { isArray as isEmberArray } from '@ember/array';
-import { typeOf } from '@ember/utils';
 
 export function shuffle<T>(array: T[], randomizer?: () => number) {
   array = array.slice(0);
   let count = array.length;
   let rand, temp;
-  randomizer = (typeOf(randomizer) === 'function' && randomizer) || Math.random;
+  randomizer = typeof randomizer === 'function' ? randomizer : Math.random;
 
   while (count > 1) {
     rand = Math.floor(randomizer() * count--);

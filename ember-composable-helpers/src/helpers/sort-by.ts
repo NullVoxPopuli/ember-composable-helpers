@@ -1,8 +1,8 @@
 import { get } from '@ember/object';
-import { isEmpty } from '@ember/utils';
 import { helper } from '@ember/component/helper';
-import EmberArray from '@ember/array';
 import asArray from '../utils/as-array.ts';
+
+import type EmberArray from '@ember/array';
 
 const collator = new Intl.Collator(undefined, {
   sensitivity: 'base',
@@ -32,7 +32,7 @@ function safeValueForKey(ctx: unknown, key: string) {
 }
 
 function sortDesc<T>(key: string, a: T, b: T) {
-  if (isEmpty(key)) {
+  if (!key) {
     return 0;
   }
 
@@ -72,7 +72,7 @@ function sortDesc<T>(key: string, a: T, b: T) {
 }
 
 function sortAsc<T>(key: string, a: T, b: T) {
-  if (isEmpty(key)) {
+  if (!key) {
     return 0;
   }
 

@@ -1,12 +1,11 @@
 import { helper } from '@ember/component/helper';
 import getIndex from '../utils/get-index.ts';
-import { isEmpty } from '@ember/utils';
 import getValueArrayAndUseDeepEqualFromParams from '../-private/get-value-array-and-use-deep-equal-from-params.ts';
 
 export function previous<T>(currentValue: T, array: T[], useDeepEqual = false) {
   const currentIndex = getIndex(array, currentValue, useDeepEqual);
 
-  if (null === currentIndex || isEmpty(currentIndex)) {
+  if (currentIndex === null) {
     return;
   }
 

@@ -1,9 +1,5 @@
 import { helper } from '@ember/component/helper';
-import { A as emberArray, isArray as isEmberArray } from '@ember/array';
-
-function contains<T>(needle: T, haystack: T[]) {
-  return emberArray(haystack).includes(needle);
-}
+import { isArray as isEmberArray } from '@ember/array';
 
 export function without<T>(needle: T, haystack: T[]) {
   if (!isEmberArray(haystack)) {
@@ -12,11 +8,16 @@ export function without<T>(needle: T, haystack: T[]) {
 
   if (isEmberArray(needle) && needle.length) {
     return haystack.reduce<T[]>((acc, val) => {
-      return contains(val, needle as T[]) ? acc : acc.concat(val);
+      return (needle as T[]).includes(val) ? acc : acc.concat(val);
     }, []);
   }
 
-  return emberArray(haystack).without(needle);
+  if (!haystack.includes(needle)) {
+    return haystack;
+  }
+
+  // `includes` rather than `!==`, so `NaN` is removed too.
+  return haystack.filter((item) => ![needle].includes(item));
 }
 
 export default helper(function <T>([needle, haystack]: [T | T[], T[]]) {

@@ -1,9 +1,8 @@
 import { helper } from '@ember/component/helper';
-import { typeOf } from '@ember/utils';
 import { gte, lte, gt, lt } from '../utils/comparison.ts';
 
 export function range([min, max, isInclusive]: [number, number, boolean?]) {
-  isInclusive = typeOf(isInclusive) === 'boolean' ? isInclusive : false;
+  isInclusive = typeof isInclusive === 'boolean' ? isInclusive : false;
   const numbers: number[] = [];
 
   if (min < max) {

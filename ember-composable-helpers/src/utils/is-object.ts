@@ -1,5 +1,10 @@
-import { typeOf } from '@ember/utils';
-
 export default function isObject(val: unknown) {
-  return typeOf(val) === 'object' || typeOf(val) === 'instance';
+  return (
+    typeof val === 'object' &&
+    val !== null &&
+    !Array.isArray(val) &&
+    !(val instanceof Date) &&
+    !(val instanceof Error) &&
+    !(val instanceof RegExp)
+  );
 }

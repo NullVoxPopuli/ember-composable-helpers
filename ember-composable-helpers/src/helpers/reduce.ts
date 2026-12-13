@@ -1,5 +1,4 @@
 import { helper } from '@ember/component/helper';
-import { isEmpty } from '@ember/utils';
 import asArray from '../utils/as-array.ts';
 
 export function reduce<T>([callback, initialValue, array]: [
@@ -7,7 +6,7 @@ export function reduce<T>([callback, initialValue, array]: [
   T,
   T[],
 ]) {
-  if (isEmpty(callback)) {
+  if (!callback) {
     return [];
   }
 
