@@ -1,11 +1,9 @@
-/* eslint-disable @typescript-eslint/unbound-method */
-import { typeOf } from '@ember/utils';
 import isObject from './is-object.ts';
 
 function isPromiseLike(obj: unknown = {}) {
   return (
-    typeOf((obj as Promise<unknown>).then) === 'function' &&
-    typeOf((obj as Promise<unknown>).catch) === 'function'
+    typeof (obj as Promise<unknown>).then === 'function' &&
+    typeof (obj as Promise<unknown>).catch === 'function'
   );
 }
 

@@ -1,6 +1,5 @@
 import { helper } from '@ember/component/helper';
 import { isArray as isEmberArray } from '@ember/array';
-import { isEmpty } from '@ember/utils';
 import { get } from '@ember/object';
 import isEqual from '../utils/is-equal.ts';
 import asArray from '../utils/as-array.ts';
@@ -19,7 +18,7 @@ export function filterBy<T extends object, K extends keyof T>([
 
   array = asArray(array);
 
-  if (isEmpty(byPath) || isEmpty(array)) {
+  if (byPath == null || byPath === '' || array.length === 0) {
     return [];
   }
 

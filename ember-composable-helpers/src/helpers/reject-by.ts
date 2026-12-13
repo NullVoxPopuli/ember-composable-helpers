@@ -1,7 +1,7 @@
 import { helper } from '@ember/component/helper';
 import { isArray as isEmberArray } from '@ember/array';
-import { isPresent } from '@ember/utils';
 import { get } from '@ember/object';
+import isPresent from '../-private/is-present.ts';
 import isEqual from '../utils/is-equal.ts';
 import asArray from '../utils/as-array.ts';
 

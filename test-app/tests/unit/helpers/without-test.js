@@ -22,4 +22,20 @@ module('Unit | Helper | without', function() {
 
     assert.deepEqual(result, expectedResult, 'should return the same array');
   });
+
+  test('it can remove NaN', function(assert) {
+    assert.deepEqual(without(NaN, [1, NaN]), [1]);
+  });
+
+  test('it does not change the given array', function(assert) {
+    let array = [42, 56, 78];
+
+    without(78, array);
+
+    assert.deepEqual(array, [42, 56, 78]);
+  });
+
+  test('it works with a frozen array', function(assert) {
+    assert.deepEqual(without(78, Object.freeze([42, 56, 78])), [42, 56]);
+  });
 });

@@ -1,5 +1,4 @@
 import { helper } from '@ember/component/helper';
-import { isEmpty } from '@ember/utils';
 import { get } from '@ember/object';
 import asArray from '../utils/as-array.ts';
 
@@ -8,7 +7,7 @@ export function findBy<T, K extends keyof T>([byPath, value, array]: [
   T[K],
   T[],
 ]) {
-  if (isEmpty(byPath)) {
+  if (byPath == null || byPath === '') {
     return undefined;
   }
 

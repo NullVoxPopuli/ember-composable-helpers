@@ -1,6 +1,6 @@
 import { helper } from '@ember/component/helper';
-import { isPresent } from '@ember/utils';
 import { previous } from './previous.ts';
+import isPresent from '../-private/is-present.ts';
 import isEqual from '../utils/is-equal.ts';
 import getValueArrayAndUseDeepEqualFromParams from '../-private/get-value-array-and-use-deep-equal-from-params.ts';
 import asArray from '../utils/as-array.ts';

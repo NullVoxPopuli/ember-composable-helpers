@@ -1,6 +1,6 @@
 import { helper } from '@ember/component/helper';
-import { isPresent } from '@ember/utils';
 import { isArray } from '@ember/array';
+import isPresent from '../-private/is-present.ts';
 
 export function compact<T>([value]: [T[]]): T[] {
   let array;

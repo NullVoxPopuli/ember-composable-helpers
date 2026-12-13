@@ -21,6 +21,36 @@ module('Unit | Utility | is object', function() {
         content: EmberObject.create({ foo: 'bar' })
       }),
       expected: true
+    },
+    {
+      label: 'null',
+      value: null,
+      expected: false
+    },
+    {
+      label: 'arrays',
+      value: [],
+      expected: false
+    },
+    {
+      label: 'dates',
+      value: new Date(),
+      expected: false
+    },
+    {
+      label: 'errors',
+      value: new Error(),
+      expected: false
+    },
+    {
+      label: 'regular expressions',
+      value: /a/,
+      expected: false
+    },
+    {
+      label: 'functions',
+      value() {},
+      expected: false
     }
   ];
 

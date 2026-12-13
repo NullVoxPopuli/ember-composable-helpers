@@ -1,6 +1,7 @@
-import EmberArray, { isArray } from '@ember/array';
+import { isArray } from '@ember/array';
 import EmberObject, { get } from '@ember/object';
 
+import type EmberArray from '@ember/array';
 import type ArrayProxy from '@ember/array/proxy';
 
 function isIterable(value: unknown) {
